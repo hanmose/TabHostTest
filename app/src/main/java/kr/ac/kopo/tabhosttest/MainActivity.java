@@ -1,46 +1,36 @@
 package kr.ac.kopo.tabhosttest;
 
-import android.os.Bundle;import android.view.View;import android.widget.Button;import android.widget.ViewFlipper;
+import android.app.TabActivity;
+import android.os.Bundle;
+import android.widget.TabHost;
+import android.widget.TabHost.TabSpec;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
-public class MainActivity extends AppCompatActivity {
-    ViewFlipper flipper;
-    Button btnStart, btnStop;
+@SuppressWarnings("deprecation")
+public class MainActivity extends TabActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
-        btnStart = findViewById(R.id.btn_prev);
-        btnStop = findViewById(R.id.btn_next);
-        flipper = findViewById(R.id.flipper);
+        TabHost tabHost = getTabHost();
 
-        btnStart.setOnClickListener(btnListener);
-        btnStop.setOnClickListener(btnListener);
+        TabSpec tabSpec1 = tabHost.newTabSpec("ANIMAL1").setIndicator("피카츄");
+        tabSpec1.setContent(R.id.img01);
+        tabHost.addTab(tabSpec1);
 
-        flipper.setFlipInterval(2000);
+        TabSpec tabSpec2 = tabHost.newTabSpec("ANIMAL2").setIndicator("파이리");
+        tabSpec2.setContent(R.id.img02);
+        tabHost.addTab(tabSpec2);
+
+        TabSpec tabSpec3 = tabHost.newTabSpec("ANIMAL3").setIndicator("꼬부기");
+        tabSpec3.setContent(R.id.img03);
+        tabHost.addTab(tabSpec3);
+
+        TabSpec tabSpec4 = tabHost.newTabSpec("ANIMAL4").setIndicator("이상해씨");
+        tabSpec4.setContent(R.id.img04);
+        tabHost.addTab(tabSpec4);
+
+        tabHost.setCurrentTab(0);
     }
-
-    View.OnClickListener btnListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-            Button btnEvent = (Button)v;
-            if (btnEvent == btnStart)
-                flipper.startFlipping();
-            else
-                flipper.stopFlipping();
-        }
-    };
 }
